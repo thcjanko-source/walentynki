@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Dla mojej Walentynki</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  text-align: center;
+}
+
+/* POPUP */
+#popup {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+/* BUTTON */
+#startGameBtn {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 22px 45px;
+  background: #ff2e63;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#startGameBtn:hover {
+  background: #ff0040;
+  transform: scale(1.07);
+}
+
+/* ZDJĘCIE */
+#popup img {
+  display: block;
+  margin: 30px auto;
+  max-width: 95%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* GRA */
+#gameModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  z-index: 5;
+  text-align: center;
+  padding-top: 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 60px);
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.tile {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #555;
+  font-size: 28px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  background: #111;
+}
+
+.correct { background: #4caf50; }
+.present { background: #ff9800; }
+.absent { background: #333; }
+
+input {
+  padding: 12px;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="popup">
+
+  <div id="startGameBtn">DLA MOJEJ WALENTYNKI 💖</div>
+
+  <img src="./obrazek.jpg" alt="Obrazek">
+
+</div>
+
+<!-- GRA -->
+<div id="gameModal">
+  <h2>Odgadnij hasło ❤️</h2>
+
+  <div id="grid" class="grid"></div>
+
+  <div>
+    <input id="guessInput" maxlength="6" placeholder="Wpisz słowo">
+    <button onclick="submitGuess()">Sprawdź</button>
+  </div>
+
+  <p id="message"></p>
+</div>
+
+<script>
+const solution = "PEPCIU";
+const maxAttempts = 6;
+let attempt = 0;
+
+const grid = document.getElementById("grid");
+
+// buduj planszę
+for (let i = 0; i < maxAttempts * 6; i++) {
+  const tile = document.createElement("div");
+  tile.className = "tile";
+  grid.appendChild(tile);
+}
+
+// otwórz grę
+document.getElementById("startGameBtn").onclick = () => {
+  document.getElementById("gameModal").style.display = "block";
+};
+
+function submitGuess() {
+  const input = document.getElementById("guessInput");
+  const guess = input.value.toUpperCase();
+
+  if (guess.length !== 6) return;
+
+  const tiles = document.querySelectorAll(".tile");
+
+  for (let i = 0; i < 6; i++) {
+    const tile = tiles[attempt * 6 + i];
+    tile.textContent = guess[i];
+
+    if (guess[i] === solution[i]) {
+      tile.classList.add("correct");
+    } else if (solution.includes(guess[i])) {
+      tile.classList.add("present");
+    } else {
+      tile.classList.add("absent");
+    }
+  }
+
+  attempt++;
+  input.value = "";
+
+  // WYGRANA
+  if (guess === solution) {
+    document.getElementById("message").textContent = "BRAWO PEPKUU 💖";
+
+    setTimeout(() => {
+      window.open("./plik.pdf", "_blank");
+    }, 2000);
+  }
+
+  // PRZEGRANA
+  if (attempt === maxAttempts && guess !== solution) {
+    document.getElementById("message").textContent =
+      "Hasło to: " + ... probuj jeszcze raz;
+  }
+}
+</script>
+
+</body>
+</html>
